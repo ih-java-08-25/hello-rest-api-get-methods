@@ -42,7 +42,6 @@ public class TrainerController {
     // http://localhost:8080/trainers/filter?minBadges=1
     // http://localhost:8080/trainers/filter?names=Ash,Misty
     // http://localhost:8080/trainers/filter?names=Ash,Misty&minBadges=1
-
     @GetMapping("/filter")
     public ArrayList<Trainer> filter(@RequestParam(name = "badges", required = false, defaultValue = "0") int minBadges,
                                      @RequestParam(required = false) ArrayList<String> names) {
@@ -51,7 +50,6 @@ public class TrainerController {
 
     // http://localhost:8080/trainers/exists
     // http://localhost:8080/trainers/exists?keyword=Ash
-
     @GetMapping("/exists")
     public boolean exists(@RequestParam(name = "keyword") String name) { // mandatory request param
         return trainerService.existsByName(name);
@@ -59,7 +57,6 @@ public class TrainerController {
 
     // http://localhost:8080/trainers/exists
     // http://localhost:8080/trainers/exists?keyword=Ash
-
     @GetMapping("/exists-prettier")
     public String existsWithReturnString(@RequestParam(name = "keyword") String name) { // mandatory request param
         boolean exists = trainerService.existsByName(name);
