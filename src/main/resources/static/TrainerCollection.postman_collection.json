@@ -1,0 +1,150 @@
+{
+	"info": {
+		"_postman_id": "93e8e32e-b856-4896-8be2-274929e6ac0f",
+		"name": "TrainerCollection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "21489776",
+		"_collection_link": "https://amazon-es0325.postman.co/workspace/Amazon_08_25~298821d9-2eea-436c-8c5e-f11f658e9a54/collection/21489776-93e8e32e-b856-4896-8be2-274929e6ac0f?action=share&source=collection_link&creator=21489776"
+	},
+	"item": [
+		{
+			"name": "Trainer",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/trainers",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"trainers"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Trainer By Index",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/trainers/3",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"trainers",
+						"3"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Trainer By Name Containing",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/trainers/search?name=s",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"trainers",
+						"search"
+					],
+					"query": [
+						{
+							"key": "name",
+							"value": "ash",
+							"disabled": true
+						},
+						{
+							"key": "name",
+							"value": "MISTY",
+							"disabled": true
+						},
+						{
+							"key": "name",
+							"value": "blbalb",
+							"disabled": true
+						},
+						{
+							"key": "name",
+							"value": "s",
+							"description": "testing containing r"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Trainer By MinBadges and Names list",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/trainers/filter",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"trainers",
+						"filter"
+					],
+					"query": [
+						{
+							"key": "names",
+							"value": "Ash,Misty,Cythia",
+							"disabled": true
+						},
+						{
+							"key": "badges",
+							"value": "5",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Trainer Exists By Name",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/trainers/exists?keyword=Lilo",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"trainers",
+						"exists"
+					],
+					"query": [
+						{
+							"key": "keyword",
+							"value": "Lilo"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
